@@ -947,6 +947,8 @@ For a middle ground between individual files and minified bundle, use the unmini
   BitmapText.unloadAllAtlases();
   ```
 
+  **AtlasDataStore.pixelArrayBytes(): number** - The bytes of the pixel arrays the loaded atlases hold in the script heap (an `'imageData'` atlas's `data`; an image or canvas element's pixels live outside that heap and count 0). An app measuring its own heap subtracts it: a loaded atlas stays until it is unloaded.
+
 #### Registration Methods (Called by Font Assets)
 
   **registerBundle(b64)** (alias `rBundle`): Decode the metrics bundle. Called once by `font-assets/metrics-bundle.js` on first load. Async.

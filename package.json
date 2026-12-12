@@ -54,7 +54,8 @@
     "test-small-size-placeholder-density": "node scripts/check-small-size-placeholder-density.js",
     "test-color-parity": "node scripts/check-color-parity.js",
     "test-ink-bounding-box": "node scripts/check-ink-bounding-box.js",
-    "test-embedder": "npm run test-loader-injection && npm run test-atlas-format && npm run test-ink-bounding-box",
+    "test-atlas-pixel-array-bytes": "node scripts/check-atlas-pixel-array-bytes.js",
+    "test-embedder": "npm run test-loader-injection && npm run test-atlas-format && npm run test-ink-bounding-box && npm run test-atlas-pixel-array-bytes",
     "smoke-test": "node scripts/playwright-smoke-loop.js",
     "screenshot": "node scripts/screenshot-with-playwright.js",
     "automated-font-builder": "node scripts/automated-font-builder.js"

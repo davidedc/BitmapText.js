@@ -73,4 +73,20 @@ class AtlasDataStore {
   static size() {
     return AtlasDataStore.#atlases.size;
   }
+
+  // The bytes of the pixel arrays the stored atlases hold, summed: each atlas
+  // image's `data` typed array. An 'imageData' atlas ({width, height, data})
+  // has one, and so does a canvas that keeps its pixels in one (a Node canvas
+  // stand-in); an image or canvas ELEMENT keeps its pixels outside the
+  // script's heap and adds 0. This is the share of the script heap the atlas
+  // cache holds: an embedder measuring that heap across its own lifetimes
+  // subtracts it, since a stored atlas stays until it is deleted.
+  static pixelArrayBytes() {
+    let bytes = 0;
+    for (const atlasData of AtlasDataStore.#atlases.values()) {
+      const pixels = atlasData.atlasImage.image.data;
+      if (ArrayBuffer.isView(pixels)) bytes += pixels.byteLength;
+    }
+    return bytes;
+  }
 }
